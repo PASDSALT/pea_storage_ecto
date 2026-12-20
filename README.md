@@ -36,8 +36,8 @@ Add `:pea`, `:pea_storage_ecto`, and your database driver to `mix.exs`:
 ```elixir
 def deps do
   [
-    {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
-    {:pea_storage_ecto, github: "PASDSALT/pea_storage_ecto", tag: "v0.1.0"},
+    {:pea, "~> 0.1.1"},
+    {:pea_storage_ecto, "~> 0.1.1"},
     # For PostgreSQL, use {:postgrex, "~> 0.23.1"} instead of ecto_sqlite3.
     {:ecto_sqlite3, "~> 0.27.0"}
   ]
@@ -82,7 +82,7 @@ In a host application, `Pea.Storage.Ecto` uses the `Ecto.Repo` your application 
 
 `Pea.Storage.Ecto.new/2` accepts `:table` (default `"pea_entries"`) and `:prefix` (default `nil`, using the connection's schema). Pass the same options to `Pea.Storage.Ecto.Migration.up/1` and `Pea.Storage.Ecto.Migration.down/1`.
 
-See Pea's [Persist and resume a session](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-run-an-agent-session.md#persist-and-resume-a-session) and [How to buffer storage writes](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-buffer-storage-writes.md) guides for resuming sessions and buffering SQL writes through `Pea.Storage.Buffer`.
+See Pea's [Persist and resume a session](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-an-agent-session.md#persist-and-resume-a-session) and [How to buffer storage writes](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-buffer-storage-writes.md) guides for resuming sessions and buffering SQL writes through `Pea.Storage.Buffer`.
 
 ### Run the standalone offline SQLite example (no `llama-server` or database server needed)
 
@@ -118,5 +118,5 @@ The MIT License covers Pea.Storage.Ecto's original code, tests, examples, and do
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, pinned at `v0.1.0`) and [ecto_sql](https://hex.pm/packages/ecto_sql) (Apache 2.0), along with their transitive Hex dependencies. Your host application supplies its own SQL driver (`postgrex` or `ecto_sqlite3`).
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`) and [ecto_sql](https://hex.pm/packages/ecto_sql) (Apache 2.0), along with their transitive Hex dependencies. Your host application supplies its own SQL driver (`postgrex` or `ecto_sqlite3`).
 - **Development and test:** [postgrex](https://hex.pm/packages/postgrex) (Apache 2.0), [ecto_sqlite3](https://hex.pm/packages/ecto_sqlite3) (MIT), [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).

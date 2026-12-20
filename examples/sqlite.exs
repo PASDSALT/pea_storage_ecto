@@ -16,10 +16,7 @@ start = fn -> Demo.Repo.start_link(database: db, pool_size: 1, log: false) end
 :ok = Ecto.Migrator.up(Demo.Repo, 1, Demo.Migration, log: false)
 storage = {Pea.Storage.Ecto, Pea.Storage.Ecto.new(Demo.Repo)}
 
-body =
-  File.read!(
-    Path.join(Mix.Project.deps_paths()[:pea], "test/fixtures/llama_cpp_messages_haiku.sse")
-  )
+body = File.read!(Path.join(__DIR__, "llama_cpp_messages_haiku.sse"))
 
 {:ok, server} = Pea.API.LoopbackServer.start(body: body)
 model = Pea.Model.new(Pea.API.LlamaCpp, "pea-probe-2", base_url: server.base_url)

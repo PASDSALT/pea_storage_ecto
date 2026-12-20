@@ -22,7 +22,7 @@ defmodule Pea.Storage.Ecto do
           model: Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b")
         )
 
-  See [Persist and resume a session](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-run-an-agent-session.md#persist-and-resume-a-session).
+  See [Persist and resume a session](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-an-agent-session.md#persist-and-resume-a-session).
 
   ## Table
 
