@@ -19,7 +19,7 @@ storage = {Pea.Storage.Ecto, Pea.Storage.Ecto.new(Demo.Repo)}
 body = File.read!(Path.join(__DIR__, "llama_cpp_messages_haiku.sse"))
 
 {:ok, server} = Pea.API.LoopbackServer.start(body: body)
-model = Pea.Model.new(Pea.API.LlamaCpp, "pea-probe-2", base_url: server.base_url)
+model = Pea.Model.new(Pea.API.LocalMessages, "pea-probe-2", base_url: server.base_url)
 
 turn = fn prompt ->
   {:ok, session} = Pea.start_session(session_id: "demo", model: model, storage: storage)

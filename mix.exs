@@ -4,13 +4,16 @@ defmodule PeaStorageEcto.MixProject do
   def project do
     [
       app: :pea_storage_ecto,
-      version: "0.1.1",
+      version: "0.2.0",
       description: "Store Pea sessions in PostgreSQL or SQLite through Ecto.",
       source_url: "https://github.com/PASDSALT/pea_storage_ecto",
       package: [
         licenses: ["MIT"],
-        links: %{"GitHub" => "https://github.com/PASDSALT/pea_storage_ecto"},
-        files: ~w(lib mix.exs README.md LICENSE .formatter.exs examples)
+        links: %{
+          "GitHub" => "https://github.com/PASDSALT/pea_storage_ecto",
+          "Changelog" => "https://github.com/PASDSALT/pea_storage_ecto/blob/main/CHANGELOG.md"
+        },
+        files: ~w(lib mix.exs README.md CHANGELOG.md LICENSE .formatter.exs examples)
       ],
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -37,7 +40,7 @@ defmodule PeaStorageEcto.MixProject do
 
   defp deps do
     [
-      {:pea, "~> 0.1.1"},
+      {:pea, "~> 0.2.0"},
       # `Pea.Storage.Ecto` runs its queries through a repo the *host* supervises, so
       # this package declares no driver. The two below are dev/test only because the
       # adapter's tests run against real databases of both dialects.
@@ -68,10 +71,10 @@ defmodule PeaStorageEcto.MixProject do
   defp docs do
     [
       main: "readme",
-      source_ref: "v0.1.1",
+      source_ref: "v0.2.0",
       # `mix check` builds docs in :test, where test/support is compiled in.
       filter_modules: fn mod, _meta -> not String.starts_with?(inspect(mod), "Pea.Test.") end,
-      extras: ["README.md"]
+      extras: ["README.md", "CHANGELOG.md"]
     ]
   end
 
